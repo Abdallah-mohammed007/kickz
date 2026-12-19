@@ -1,16 +1,62 @@
 /* ==========================================================================
    KICKZ - Main JavaScript File
-   Handles four simple interactions:
-   1. Mobile navigation menu toggle
-   2. Sneaker details modal (Home & Collection pages)
-   3. Contact form validation and confirmation message (Contact page)
-   4. Automatic current year in the footer
+   Handles five simple interactions:
+   1. Light / Dark theme toggle (saved in localStorage)
+   2. Mobile navigation menu toggle
+   3. Sneaker details modal (Home & Collection pages)
+   4. Contact form validation and confirmation message (Contact page)
+   5. Automatic current year in the footer
    ========================================================================== */
 
-// Wait until the HTML document has fully loaded before running code
+// Apply saved theme immediately so the preference persists across pages
+const THEME_STORAGE_KEY = "kickz-theme";
+const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+
+if (savedTheme === "dark") {
+  document.documentElement.setAttribute("data-theme", "dark");
+}
+
+// Wait until the HTML document has fully loaded before wiring events
 document.addEventListener("DOMContentLoaded", () => {
   /* ------------------------------------------------------------------------
-     1. Mobile Navigation Menu Toggle
+     1. Light / Dark Theme Toggle
+     Toggles data-theme="dark" on <html> and saves the choice in localStorage.
+     ------------------------------------------------------------------------ */
+  const themeToggleButton = document.getElementById("theme-toggle");
+
+  // Keep button accessibility attributes in sync with the active theme
+  const updateThemeButtonState = (isDark) => {
+    if (!themeToggleButton) return;
+    themeToggleButton.setAttribute("aria-pressed", String(isDark));
+    themeToggleButton.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+  };
+
+  updateThemeButtonState(
+    document.documentElement.getAttribute("data-theme") === "dark"
+  );
+
+  if (themeToggleButton) {
+    themeToggleButton.addEventListener("click", () => {
+      const isCurrentlyDark =
+        document.documentElement.getAttribute("data-theme") === "dark";
+      const nextTheme = isCurrentlyDark ? "light" : "dark";
+
+      if (nextTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      updateThemeButtonState(nextTheme === "dark");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Mobile Navigation Menu Toggle
      ------------------------------------------------------------------------ */
   const menuToggleButton = document.getElementById("menu-toggle");
   const mainNavigation = document.getElementById("main-nav");
@@ -23,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-     2. Sneaker Details Modal
+     3. Sneaker Details Modal
      Reads information stored in each card's data-* attributes.
      ------------------------------------------------------------------------ */
   const modalOverlay = document.getElementById("sneaker-modal");
@@ -84,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-     3. Contact Form Validation
+     4. Contact Form Validation
      Checks required fields and shows a clear message without reloading.
      ------------------------------------------------------------------------ */
   const contactForm = document.getElementById("contact-form");
@@ -122,7 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-     4. Automatic Copyright Year in Footer
+     5. Automatic Copyright Year in Footer
      ------------------------------------------------------------------------ */
   const yearElement = document.getElementById("current-year");
   if (yearElement) {

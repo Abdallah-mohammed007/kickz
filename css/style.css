@@ -1,24 +1,58 @@
 /* ==========================================================================
    KICKZ - Main Stylesheet
    Shared across index.html, collection.html, and contact.html
-   Uses CSS variables, Flexbox, CSS Grid, and standard media queries.
+   Uses CSS variables for Light & Dark modes, Flexbox, CSS Grid, and
+   standard media queries.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Color & Typography Variables
+   1. Color & Typography Variables (Light Mode & Dark Mode)
    -------------------------------------------------------------------------- */
 :root {
-  --color-black: #000000;
-  --color-dark: #111111;
-  --color-white: #FFFFFF;
-  --color-gray-light: #F4F4F4;
-  --color-gray-border: #E5E5E5;
-  --color-gray-text: #666666;
+  /* Light mode defaults */
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F4F4F4;
+  --color-image-bg: #FFFFFF;
+  --color-image-gradient: none;
+  --color-border: #E5E5E5;
+  --color-text: #111111;
+  --color-heading: #000000;
+  --color-text-muted: #666666;
+  --color-button-bg: #000000;
+  --color-button-text: #FFFFFF;
+  --color-button-hover: #2B2B2B;
+  --color-footer-bg: #000000;
+  --color-footer-border: #2A2A2A;
   --color-error: #B91C1C;
+  --color-error-bg: #FEF2F2;
+  --color-error-border: #FECACA;
 
   --font-main: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --container-width: 1140px;
   --transition-fast: 0.2s ease;
+}
+
+/* Dark mode overrides applied when data-theme="dark" is set on <html> */
+[data-theme="dark"] {
+  --color-bg: #0F0F10;
+  --color-surface: #1A1A1C;
+  --color-surface-muted: #1A1A1C;
+  /* Soft neutral light gray lets multiply blend white JPG backgrounds cleanly */
+  --color-image-bg: #D9D9DE;
+  --color-image-gradient: none;
+  --color-border: #2E2E32;
+  --color-text: #F5F5F5;
+  --color-heading: #F5F5F5;
+  --color-text-muted: #A1A1AA;
+  --color-button-bg: #F5F5F5;
+  --color-button-text: #0F0F10;
+  --color-button-hover: #DCDCE0;
+  --color-footer-bg: #0F0F10;
+  --color-footer-border: #2E2E32;
+  --color-error: #FCA5A5;
+  --color-error-bg: #2A1515;
+  --color-error-border: #7F1D1D;
 }
 
 /* --------------------------------------------------------------------------
@@ -36,12 +70,13 @@ html {
 
 body {
   font-family: var(--font-main);
-  color: var(--color-dark);
-  background-color: var(--color-white);
+  color: var(--color-text);
+  background-color: var(--color-bg);
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 main {
@@ -79,7 +114,7 @@ textarea {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   margin-bottom: 0.75rem;
 }
 
@@ -90,40 +125,43 @@ textarea {
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  border: 1px solid var(--color-black);
+  border: 1px solid var(--color-heading);
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .button-primary {
-  background-color: var(--color-black);
-  color: var(--color-white);
+  background-color: var(--color-button-bg);
+  border-color: var(--color-button-bg);
+  color: var(--color-button-text);
 }
 
 .button-primary:hover {
-  background-color: #2B2B2B;
-  border-color: #2B2B2B;
+  background-color: var(--color-button-hover);
+  border-color: var(--color-button-hover);
 }
 
 .button-outline {
   background-color: transparent;
-  color: var(--color-black);
+  color: var(--color-heading);
 }
 
 .button-outline:hover {
-  background-color: var(--color-black);
-  color: var(--color-white);
+  background-color: var(--color-button-bg);
+  border-color: var(--color-button-bg);
+  color: var(--color-button-text);
 }
 
 /* --------------------------------------------------------------------------
-   3. Header & Navigation Bar
+   3. Header, Navigation Bar & Theme Toggle
    -------------------------------------------------------------------------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--color-white);
-  border-bottom: 1px solid var(--color-gray-border);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .header-inner {
@@ -156,6 +194,13 @@ textarea {
   object-fit: cover;
   object-position: center;
   mix-blend-mode: multiply;
+  transition: filter var(--transition-fast);
+}
+
+/* Turn black-on-white logo into crisp white text blending into the dark header */
+[data-theme="dark"] .brand-logo img {
+  filter: invert(1);
+  mix-blend-mode: screen;
 }
 
 .nav-list {
@@ -169,14 +214,14 @@ textarea {
   position: relative;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   padding: 0.25rem 0;
   transition: color var(--transition-fast);
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--color-black);
+  color: var(--color-heading);
 }
 
 /* Minimal underline indicator for active and hovered navigation links */
@@ -187,13 +232,57 @@ textarea {
   bottom: 0;
   width: 0;
   height: 1.5px;
-  background-color: var(--color-black);
+  background-color: var(--color-heading);
   transition: width var(--transition-fast);
 }
 
 .nav-link:hover::after,
 .nav-link.active::after {
   width: 100%;
+}
+
+/* Right-side controls wrapper (theme toggle + mobile menu button) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Minimal circular Sun / Moon theme toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-heading);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-heading);
+  transform: scale(1.06);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 /* Hamburger button (hidden on desktop, shown on mobile) */
@@ -213,9 +302,9 @@ textarea {
   display: block;
   width: 24px;
   height: 2px;
-  background-color: var(--color-black);
+  background-color: var(--color-heading);
   margin: 0 auto;
-  transition: transform var(--transition-fast), opacity var(--transition-fast);
+  transition: transform var(--transition-fast), opacity var(--transition-fast), background-color var(--transition-fast);
 }
 
 /* --------------------------------------------------------------------------
@@ -223,7 +312,7 @@ textarea {
    -------------------------------------------------------------------------- */
 .hero {
   padding: 4.5rem 0 5rem;
-  border-bottom: 1px solid var(--color-gray-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .hero-grid {
@@ -238,13 +327,13 @@ textarea {
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--color-black);
+  color: var(--color-heading);
   margin-bottom: 1.25rem;
 }
 
 .hero-text {
   font-size: 1.05rem;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   max-width: 440px;
   margin-bottom: 2rem;
 }
@@ -255,14 +344,29 @@ textarea {
   gap: 1rem;
 }
 
-/* Pure white background blends studio sneaker photos seamlessly into the page */
+/* Pure white in light mode; soft neutral studio gray in dark mode */
 .hero-image-frame {
-  background-color: var(--color-white);
+  background-color: var(--color-image-bg);
+  background-image: var(--color-image-gradient);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
   padding: 2rem;
   aspect-ratio: 4 / 3;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.3s ease, background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hero-image-frame:hover {
+  transform: translateY(-4px);
+}
+
+[data-theme="dark"] .hero-image-frame {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
 }
 
 .hero-image-frame img {
@@ -280,9 +384,9 @@ textarea {
 }
 
 .section-muted {
-  background-color: var(--color-gray-light);
-  border-top: 1px solid var(--color-gray-border);
-  border-bottom: 1px solid var(--color-gray-border);
+  background-color: var(--color-surface-muted);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .section-header {
@@ -297,13 +401,14 @@ textarea {
   font-size: 1.9rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--color-black);
+  color: var(--color-heading);
 }
 
 .section-link {
   font-size: 0.9rem;
   font-weight: 600;
-  border-bottom: 1px solid var(--color-black);
+  color: var(--color-heading);
+  border-bottom: 1px solid var(--color-heading);
   padding-bottom: 0.2rem;
   transition: opacity var(--transition-fast);
 }
@@ -315,7 +420,7 @@ textarea {
 /* Sub-page intro banner (Collection & Contact pages) */
 .page-header {
   padding: 4rem 0 3rem;
-  border-bottom: 1px solid var(--color-gray-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .page-header-inner {
@@ -329,19 +434,19 @@ textarea {
   font-size: 2.5rem;
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: var(--color-black);
+  color: var(--color-heading);
   margin-bottom: 0.5rem;
 }
 
 .page-subtitle {
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   max-width: 540px;
 }
 
 .page-meta {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   white-space: nowrap;
 }
 
@@ -357,27 +462,35 @@ textarea {
 .sneaker-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-gray-border);
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
 }
 
 .sneaker-card:hover {
-  border-color: var(--color-black);
+  border-color: var(--color-heading);
   transform: translateY(-4px);
 }
 
 .sneaker-image-box {
-  background-color: var(--color-white);
+  background-color: var(--color-image-bg);
+  background-image: var(--color-image-gradient);
   aspect-ratio: 4 / 3;
   padding: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  transition: background-color var(--transition-fast);
 }
 
-/* mix-blend-mode blends off-white/gray photo backgrounds into pure white */
+[data-theme="dark"] .sneaker-image-box {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* mix-blend-mode blends off-white/gray photo backgrounds into the studio box */
 .sneaker-image-box img {
   width: 100%;
   height: 100%;
@@ -408,28 +521,28 @@ img[src*="sbdunkpanda.jpg"] {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   margin-bottom: 0.4rem;
 }
 
 .sneaker-name {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--color-black);
+  color: var(--color-heading);
   line-height: 1.35;
   margin-bottom: 0.35rem;
 }
 
 .sneaker-colorway {
   font-size: 0.875rem;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   margin-bottom: 1.15rem;
 }
 
 .sneaker-footer {
   margin-top: auto;
   padding-top: 0.9rem;
-  border-top: 1px solid var(--color-gray-border);
+  border-top: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -438,7 +551,7 @@ img[src*="sbdunkpanda.jpg"] {
 .sneaker-price {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--color-black);
+  color: var(--color-heading);
 }
 
 .details-button {
@@ -446,7 +559,7 @@ img[src*="sbdunkpanda.jpg"] {
   border: none;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-black);
+  color: var(--color-heading);
   padding: 0.2rem 0;
   border-bottom: 1px solid transparent;
   cursor: pointer;
@@ -454,14 +567,14 @@ img[src*="sbdunkpanda.jpg"] {
 }
 
 .details-button:hover {
-  border-bottom-color: var(--color-black);
+  border-bottom-color: var(--color-heading);
 }
 
 /* Note shown below the sneaker grid */
 .collection-note {
   margin-top: 2rem;
   font-size: 0.85rem;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   text-align: center;
 }
 
@@ -478,20 +591,20 @@ img[src*="sbdunkpanda.jpg"] {
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   margin-bottom: 0.75rem;
 }
 
 .highlight-title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--color-black);
+  color: var(--color-heading);
   margin-bottom: 0.5rem;
 }
 
 .highlight-text {
   font-size: 0.95rem;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
 }
 
 .cta-band {
@@ -505,7 +618,7 @@ img[src*="sbdunkpanda.jpg"] {
 }
 
 .cta-band p {
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   margin-bottom: 1.75rem;
 }
 
@@ -531,18 +644,18 @@ img[src*="sbdunkpanda.jpg"] {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   margin-bottom: 0.35rem;
 }
 
 .contact-info-item p {
   font-size: 1rem;
-  color: var(--color-dark);
+  color: var(--color-text);
 }
 
 .contact-form {
-  background-color: var(--color-gray-light);
-  border: 1px solid var(--color-gray-border);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
   padding: 2.25rem;
 }
 
@@ -554,7 +667,7 @@ img[src*="sbdunkpanda.jpg"] {
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-black);
+  color: var(--color-heading);
   margin-bottom: 0.45rem;
 }
 
@@ -563,17 +676,17 @@ img[src*="sbdunkpanda.jpg"] {
 .form-group textarea {
   width: 100%;
   padding: 0.75rem 0.9rem;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-gray-border);
-  color: var(--color-dark);
-  transition: border-color var(--transition-fast);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: var(--color-black);
+  border-color: var(--color-heading);
 }
 
 .form-group textarea {
@@ -592,16 +705,16 @@ img[src*="sbdunkpanda.jpg"] {
 
 .form-feedback.error {
   display: block;
-  background-color: #FEF2F2;
-  border-color: #FECACA;
+  background-color: var(--color-error-bg);
+  border-color: var(--color-error-border);
   color: var(--color-error);
 }
 
 .form-feedback.success {
   display: block;
-  background-color: var(--color-white);
-  border-color: var(--color-black);
-  color: var(--color-black);
+  background-color: var(--color-bg);
+  border-color: var(--color-heading);
+  color: var(--color-heading);
 }
 
 /* --------------------------------------------------------------------------
@@ -612,7 +725,7 @@ img[src*="sbdunkpanda.jpg"] {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background-color: rgba(0, 0, 0, 0.55);
+  background-color: rgba(0, 0, 0, 0.65);
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
@@ -624,8 +737,9 @@ img[src*="sbdunkpanda.jpg"] {
 
 .modal-dialog {
   position: relative;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-gray-border);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
   width: 100%;
   max-width: 780px;
   display: grid;
@@ -637,21 +751,23 @@ img[src*="sbdunkpanda.jpg"] {
   position: absolute;
   top: 0.9rem;
   right: 1rem;
+  z-index: 1;
   background: transparent;
   border: none;
   font-size: 1.75rem;
   line-height: 1;
-  color: var(--color-dark);
+  color: var(--color-heading);
   cursor: pointer;
   padding: 0.25rem 0.5rem;
 }
 
 .modal-close:hover {
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
 }
 
 .modal-image-box {
-  background-color: var(--color-white);
+  background-color: var(--color-image-bg);
+  background-image: var(--color-image-gradient);
   padding: 2rem;
   display: flex;
   align-items: center;
@@ -675,7 +791,7 @@ img[src*="sbdunkpanda.jpg"] {
 .modal-title {
   font-size: 1.45rem;
   font-weight: 700;
-  color: var(--color-black);
+  color: var(--color-heading);
   line-height: 1.25;
   margin-bottom: 0.5rem;
 }
@@ -683,18 +799,18 @@ img[src*="sbdunkpanda.jpg"] {
 .modal-price {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--color-black);
+  color: var(--color-heading);
   margin-bottom: 1rem;
 }
 
 .modal-description {
   font-size: 0.95rem;
-  color: var(--color-gray-text);
+  color: var(--color-text-muted);
   margin-bottom: 1.25rem;
 }
 
 .modal-specs {
-  border-top: 1px solid var(--color-gray-border);
+  border-top: 1px solid var(--color-border);
   padding-top: 1rem;
   display: flex;
   flex-direction: column;
@@ -703,16 +819,17 @@ img[src*="sbdunkpanda.jpg"] {
 }
 
 .modal-specs strong {
-  color: var(--color-black);
+  color: var(--color-heading);
 }
 
 /* --------------------------------------------------------------------------
    10. Footer
    -------------------------------------------------------------------------- */
 .site-footer {
-  background-color: var(--color-black);
-  color: var(--color-white);
+  background-color: var(--color-footer-bg);
+  color: #FFFFFF;
   padding: 3rem 0 2rem;
+  border-top: 1px solid var(--color-footer-border);
 }
 
 .footer-grid {
@@ -721,7 +838,7 @@ img[src*="sbdunkpanda.jpg"] {
   justify-content: space-between;
   gap: 2rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid #2A2A2A;
+  border-bottom: 1px solid var(--color-footer-border);
 }
 
 .footer-brand {
@@ -750,7 +867,7 @@ img[src*="sbdunkpanda.jpg"] {
 }
 
 .footer-nav a:hover {
-  color: var(--color-white);
+  color: #FFFFFF;
 }
 
 .footer-bottom {
@@ -800,6 +917,11 @@ img[src*="sbdunkpanda.jpg"] {
   .modal-image-box {
     padding: 1.5rem;
   }
+
+  /* Keep close button dark so it stays readable over light-gray image box in dark mode */
+  .modal-close {
+    color: #111111;
+  }
 }
 
 /* Mobile screens (640px and below) */
@@ -815,8 +937,8 @@ img[src*="sbdunkpanda.jpg"] {
     left: 0;
     right: 0;
     transform: none;
-    background-color: var(--color-white);
-    border-bottom: 1px solid var(--color-gray-border);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
     display: none;
   }
 
@@ -833,7 +955,7 @@ img[src*="sbdunkpanda.jpg"] {
 
   .nav-list li {
     width: 100%;
-    border-bottom: 1px solid var(--color-gray-border);
+    border-bottom: 1px solid var(--color-border);
   }
 
   .nav-list li:last-child {

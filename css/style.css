@@ -1,0 +1,890 @@
+/* ==========================================================================
+   KICKZ - Main Stylesheet
+   Shared across index.html, collection.html, and contact.html
+   Uses CSS variables, Flexbox, CSS Grid, and standard media queries.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Color & Typography Variables
+   -------------------------------------------------------------------------- */
+:root {
+  --color-black: #000000;
+  --color-dark: #111111;
+  --color-white: #FFFFFF;
+  --color-gray-light: #F4F4F4;
+  --color-gray-border: #E5E5E5;
+  --color-gray-text: #666666;
+  --color-error: #B91C1C;
+
+  --font-main: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --container-width: 1140px;
+  --transition-fast: 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Reset & Global Styles
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-dark);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Centered page wrapper used across all sections */
+.container {
+  width: 90%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+/* Small uppercase label used above headings */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gray-text);
+  margin-bottom: 0.75rem;
+}
+
+/* Reusable button styles */
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--color-black);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.button-primary {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.button-primary:hover {
+  background-color: #2B2B2B;
+  border-color: #2B2B2B;
+}
+
+.button-outline {
+  background-color: transparent;
+  color: var(--color-black);
+}
+
+.button-outline:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+/* --------------------------------------------------------------------------
+   3. Header & Navigation Bar
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-gray-border);
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+/* Keep the navigation links centered on desktop while the logo stays on the left */
+.site-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Fixed box crops extra white space above and below the square logo image */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  width: 112px;
+  height: 38px;
+  overflow: hidden;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  list-style: none;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-gray-text);
+  padding: 0.25rem 0;
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-black);
+}
+
+/* Minimal underline indicator for active and hovered navigation links */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--color-black);
+  transition: width var(--transition-fast);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Hamburger button (hidden on desktop, shown on mobile) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-black);
+  margin: 0 auto;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero Section (Home Page)
+   -------------------------------------------------------------------------- */
+.hero {
+  padding: 4.5rem 0 5rem;
+  border-bottom: 1px solid var(--color-gray-border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.hero-title {
+  font-size: 3.25rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-black);
+  margin-bottom: 1.25rem;
+}
+
+.hero-text {
+  font-size: 1.05rem;
+  color: var(--color-gray-text);
+  max-width: 440px;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Pure white background blends studio sneaker photos seamlessly into the page */
+.hero-image-frame {
+  background-color: var(--color-white);
+  padding: 2rem;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* --------------------------------------------------------------------------
+   5. Shared Sections & Page Headers
+   -------------------------------------------------------------------------- */
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-muted {
+  background-color: var(--color-gray-light);
+  border-top: 1px solid var(--color-gray-border);
+  border-bottom: 1px solid var(--color-gray-border);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+}
+
+.section-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-black);
+  padding-bottom: 0.2rem;
+  transition: opacity var(--transition-fast);
+}
+
+.section-link:hover {
+  opacity: 0.65;
+}
+
+/* Sub-page intro banner (Collection & Contact pages) */
+.page-header {
+  padding: 4rem 0 3rem;
+  border-bottom: 1px solid var(--color-gray-border);
+}
+
+.page-header-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--color-black);
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  color: var(--color-gray-text);
+  max-width: 540px;
+}
+
+.page-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-gray-text);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   6. Sneaker Grid & Cards (Home & Collection Pages)
+   -------------------------------------------------------------------------- */
+.sneaker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.sneaker-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-border);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.sneaker-card:hover {
+  border-color: var(--color-black);
+  transform: translateY(-4px);
+}
+
+.sneaker-image-box {
+  background-color: var(--color-white);
+  aspect-ratio: 4 / 3;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* mix-blend-mode blends off-white/gray photo backgrounds into pure white */
+.sneaker-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+  transition: transform 0.25s ease;
+}
+
+.sneaker-card:hover .sneaker-image-box img {
+  transform: scale(1.03);
+}
+
+/* Lift the slightly off-white background of the Panda Dunk photo to pure white */
+img[src*="sbdunkpanda.jpg"] {
+  filter: brightness(1.06) contrast(1.05);
+}
+
+.sneaker-info {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sneaker-category {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gray-text);
+  margin-bottom: 0.4rem;
+}
+
+.sneaker-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-black);
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.sneaker-colorway {
+  font-size: 0.875rem;
+  color: var(--color-gray-text);
+  margin-bottom: 1.15rem;
+}
+
+.sneaker-footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-gray-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sneaker-price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.details-button {
+  background: transparent;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-black);
+  padding: 0.2rem 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.details-button:hover {
+  border-bottom-color: var(--color-black);
+}
+
+/* Note shown below the sneaker grid */
+.collection-note {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: var(--color-gray-text);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   7. Highlights Row & CTA Band (Home Page)
+   -------------------------------------------------------------------------- */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.highlight-number {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-gray-text);
+  margin-bottom: 0.75rem;
+}
+
+.highlight-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-black);
+  margin-bottom: 0.5rem;
+}
+
+.highlight-text {
+  font-size: 0.95rem;
+  color: var(--color-gray-text);
+}
+
+.cta-band {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.cta-band .section-title {
+  margin-bottom: 0.85rem;
+}
+
+.cta-band p {
+  color: var(--color-gray-text);
+  margin-bottom: 1.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Contact Page Layout & Form
+   -------------------------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.contact-info-item h3 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-gray-text);
+  margin-bottom: 0.35rem;
+}
+
+.contact-info-item p {
+  font-size: 1rem;
+  color: var(--color-dark);
+}
+
+.contact-form {
+  background-color: var(--color-gray-light);
+  border: 1px solid var(--color-gray-border);
+  padding: 2.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.35rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: 0.45rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-border);
+  color: var(--color-dark);
+  transition: border-color var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-black);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+/* Validation feedback messages controlled by JavaScript */
+.form-feedback {
+  display: none;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+
+.form-feedback.error {
+  display: block;
+  background-color: #FEF2F2;
+  border-color: #FECACA;
+  color: var(--color-error);
+}
+
+.form-feedback.success {
+  display: block;
+  background-color: var(--color-white);
+  border-color: var(--color-black);
+  color: var(--color-black);
+}
+
+/* --------------------------------------------------------------------------
+   9. Sneaker Details Modal
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(0, 0, 0, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-dialog {
+  position: relative;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-border);
+  width: 100%;
+  max-width: 780px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--color-dark);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+.modal-close:hover {
+  color: var(--color-gray-text);
+}
+
+.modal-image-box {
+  background-color: var(--color-white);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-image-box img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.modal-content {
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.modal-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-black);
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+.modal-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-black);
+  margin-bottom: 1rem;
+}
+
+.modal-description {
+  font-size: 0.95rem;
+  color: var(--color-gray-text);
+  margin-bottom: 1.25rem;
+}
+
+.modal-specs {
+  border-top: 1px solid var(--color-gray-border);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+}
+
+.modal-specs strong {
+  color: var(--color-black);
+}
+
+/* --------------------------------------------------------------------------
+   10. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 3rem 0 2rem;
+}
+
+.footer-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #2A2A2A;
+}
+
+.footer-brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+  font-size: 0.9rem;
+  color: #B3B3B3;
+  max-width: 300px;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.footer-nav a {
+  font-size: 0.9rem;
+  color: #D4D4D4;
+  transition: color var(--transition-fast);
+}
+
+.footer-nav a:hover {
+  color: var(--color-white);
+}
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  font-size: 0.8rem;
+  color: #999999;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive Media Queries (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+
+/* Tablet screens (900px and below) */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.6rem;
+  }
+
+  .sneaker-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .highlights-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .modal-dialog {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-image-box {
+    padding: 1.5rem;
+  }
+}
+
+/* Mobile screens (640px and below) */
+@media (max-width: 640px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Stack navigation links in a clean dropdown panel on mobile */
+  .site-nav {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    transform: none;
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-gray-border);
+    display: none;
+  }
+
+  .site-nav.open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.5rem 5%;
+  }
+
+  .nav-list li {
+    width: 100%;
+    border-bottom: 1px solid var(--color-gray-border);
+  }
+
+  .nav-list li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.9rem 0;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .hero {
+    padding: 3rem 0 3.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.15rem;
+  }
+
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  .section-header,
+  .page-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .sneaker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    padding: 1.5rem;
+  }
+
+  .footer-grid {
+    flex-direction: column;
+  }
+
+  .footer-nav {
+    gap: 1.25rem;
+  }
+}

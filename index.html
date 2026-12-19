@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KICKZ | Minimalist Sneaker Showcase</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="KICKZ Home">
+        <img src="images/logo/logo.jpg" alt="KICKZ Logo">
+      </a>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="collection.html" class="nav-link">Collection</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Curated Sneaker Showcase</p>
+          <h1 class="hero-title">Clean Silhouettes. Iconic Pairs.</h1>
+          <p class="hero-text">
+            A minimalist gallery highlighting timeless streetwear classics and modern collaborations curated by KICKZ.
+          </p>
+          <div class="hero-actions">
+            <a href="collection.html" class="button button-primary">Explore Collection</a>
+            <a href="contact.html" class="button button-outline">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="hero-image-frame">
+          <img
+            src="images/blackphantom.jpg"
+            alt="Travis Scott x Air Jordan 1 Low Black Phantom sneaker"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Sneakers Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Selected Picks</p>
+            <h2 class="section-title">Featured Sneakers</h2>
+          </div>
+          <a href="collection.html" class="section-link">View All 6 Models</a>
+        </div>
+
+        <div class="sneaker-grid">
+          <!-- Featured Card 1 -->
+          <article
+            class="sneaker-card"
+            data-name="Travis Scott x Air Jordan 1 Low 'Black Phantom'"
+            data-category="Collaboration"
+            data-colorway="Black / White"
+            data-price="42,120 EGP"
+            data-year="2022"
+            data-image="images/blackphantom.jpg"
+            data-description="An all-black suede upper contrasted with crisp white stitching, featuring the signature oversized reverse Swoosh."
+          >
+            <div class="sneaker-image-box">
+              <img src="images/blackphantom.jpg" alt="Travis Scott x Air Jordan 1 Low Black Phantom">
+            </div>
+            <div class="sneaker-info">
+              <p class="sneaker-category">Collaboration</p>
+              <h3 class="sneaker-name">Travis Scott x AJ1 Low 'Black Phantom'</h3>
+              <p class="sneaker-colorway">Black / White</p>
+              <div class="sneaker-footer">
+                <span class="sneaker-price">42,120 EGP</span>
+                <button type="button" class="details-button">View Details</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Card 2 -->
+          <article
+            class="sneaker-card"
+            data-name="Nike Dunk Low 'Panda'"
+            data-category="Streetwear Classic"
+            data-colorway="Black / White"
+            data-price="7,290 EGP"
+            data-year="2021"
+            data-image="images/sbdunkpanda.jpg"
+            data-description="A monochrome leather everyday staple balancing crisp white panels with bold black overlays and a clean rubber outsole."
+          >
+            <div class="sneaker-image-box">
+              <img src="images/sbdunkpanda.jpg" alt="Nike Dunk Low Panda">
+            </div>
+            <div class="sneaker-info">
+              <p class="sneaker-category">Streetwear Classic</p>
+              <h3 class="sneaker-name">Nike Dunk Low 'Panda'</h3>
+              <p class="sneaker-colorway">Black / White</p>
+              <div class="sneaker-footer">
+                <span class="sneaker-price">7,290 EGP</span>
+                <button type="button" class="details-button">View Details</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Card 3 -->
+          <article
+            class="sneaker-card"
+            data-name="Air Jordan 1 Low OG 'Chicago'"
+            data-category="Basketball Heritage"
+            data-colorway="Varsity Red / Black / White"
+            data-price="15,120 EGP"
+            data-year="2025"
+            data-image="images/airjordan1%20chicago.jpg"
+            data-description="Inspired by the original 1985 color blocking, bringing heritage basketball history into a sharp low-top silhouette."
+          >
+            <div class="sneaker-image-box">
+              <img src="images/airjordan1%20chicago.jpg" alt="Air Jordan 1 Low OG Chicago">
+            </div>
+            <div class="sneaker-info">
+              <p class="sneaker-category">Basketball Heritage</p>
+              <h3 class="sneaker-name">Air Jordan 1 Low OG 'Chicago'</h3>
+              <p class="sneaker-colorway">Varsity Red / Black / White</p>
+              <div class="sneaker-footer">
+                <span class="sneaker-price">15,120 EGP</span>
+                <button type="button" class="details-button">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Highlights Section -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="highlights-grid">
+          <div class="highlight-item">
+            <p class="highlight-number">01</p>
+            <h3 class="highlight-title">Curated Selection</h3>
+            <p class="highlight-text">
+              Every pair in the KICKZ gallery is chosen for its shape, history, and lasting place in sneaker culture.
+            </p>
+          </div>
+          <div class="highlight-item">
+            <p class="highlight-number">02</p>
+            <h3 class="highlight-title">Minimal Presentation</h3>
+            <p class="highlight-text">
+              Neutral studio framing and generous whitespace keep full focus on each sneaker's materials and lines.
+            </p>
+          </div>
+          <div class="highlight-item">
+            <p class="highlight-number">03</p>
+            <h3 class="highlight-title">Clean Details</h3>
+            <p class="highlight-text">
+              Browse key specifications—category, colorway, release year, and reference value—in a single click.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="section">
+      <div class="container cta-band">
+        <p class="eyebrow">Connect</p>
+        <h2 class="section-title">Have a question about a pair?</h2>
+        <p>Reach out to the KICKZ showcase team for general inquiries, collaboration ideas, or feedback on the collection.</p>
+        <a href="contact.html" class="button button-primary">Contact Us</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sneaker Details Modal -->
+  <div id="sneaker-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-image-box">
+        <img id="modal-image" src="" alt="">
+      </div>
+      <div class="modal-content">
+        <p id="modal-category" class="eyebrow"></p>
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-price" class="modal-price"></p>
+        <p id="modal-description" class="modal-description"></p>
+        <div class="modal-specs">
+          <p><strong>Colorway:</strong> <span id="modal-colorway"></span></p>
+          <p><strong>Release Year:</strong> <span id="modal-year"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">KICKZ</p>
+          <p class="footer-tagline">A minimalist sneaker showcase highlighting iconic silhouettes and clean design.</p>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collection.html">Collection</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year"></span> KICKZ. All rights reserved.</p>
+        <p>Showcase Website Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

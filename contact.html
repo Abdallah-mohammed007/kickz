@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | KICKZ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="KICKZ Home">
+        <img src="images/logo/logo.jpg" alt="KICKZ Logo">
+      </a>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="collection.html" class="nav-link">Collection</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Get in Touch</p>
+        <h1 class="page-title">Contact KICKZ</h1>
+        <p class="page-subtitle">
+          Questions about the collection or want to share feedback? Send us a message using the form below.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Details & Form Section -->
+    <section class="section">
+      <div class="container contact-grid">
+
+        <!-- Left Column: Studio Information -->
+        <div class="contact-info">
+          <h2 class="section-title">Studio Details</h2>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <h3>Email</h3>
+              <p>hello@kickz-showcase.com</p>
+            </div>
+            <div class="contact-info-item">
+              <h3>Phone</h3>
+              <p>+1 (555) 234-5678</p>
+            </div>
+            <div class="contact-info-item">
+              <h3>Location</h3>
+              <p>42 Mercer Street, Suite 3<br>New York, NY 10013</p>
+            </div>
+            <div class="contact-info-item">
+              <h3>Hours</h3>
+              <p>Monday – Friday, 10:00 AM – 6:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <form id="contact-form" class="contact-form" novalidate>
+          <div id="form-feedback" class="form-feedback" role="alert"></div>
+
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input
+              type="text"
+              id="full-name"
+              name="full-name"
+              placeholder="Enter your name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email-address">Email Address</label>
+            <input
+              type="email"
+              id="email-address"
+              name="email-address"
+              placeholder="you@example.com"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option value="General Inquiry">General Inquiry</option>
+              <option value="Collection Question">Collection Question</option>
+              <option value="Feedback">Feedback</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Write your message here..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="button button-primary">Send Message</button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">KICKZ</p>
+          <p class="footer-tagline">A minimalist sneaker showcase highlighting iconic silhouettes and clean design.</p>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collection.html">Collection</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year"></span> KICKZ. All rights reserved.</p>
+        <p>Showcase Website Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
